@@ -1,0 +1,12 @@
+{
+  "name": "helloworld",
+  "private": true,
+  "version": "0.0.23",
+  "scripts": {
+    "upload": "node scripts/upload.js",
+    "preview": "node scripts/upload.js --preview"
+  },
+  "devDependencies": {
+    "miniprogram-ci": "^1.9.11"
+  }
+}

@@ -1,0 +1,48 @@
+<view wx:if="{{allowed}}" class="container">
+  <view class="form-row">
+    <text class="label">游戏名称</text>
+    <input class="input" placeholder="请输入游戏名称" value="{{gameName}}" bindinput="onGameNameInput" />
+  </view>
+  <view class="form-row">
+    <text class="label">沉默币</text>
+    <input class="input" type="number" placeholder="数量(可填0)" value="{{coins}}" bindinput="onCoinsInput" />
+  </view>
+  <view class="form-row">
+    <text class="label">元宝</text>
+    <input class="input" type="number" placeholder="数量(可填0)" value="{{ingots}}" bindinput="onIngotsInput" />
+  </view>
+  <view class="form-row">
+    <text class="label">转身</text>
+    <input class="input" type="number" placeholder="次数(可填0)" value="{{rebirth}}" bindinput="onRebirthInput" />
+  </view>
+  <view class="form-row">
+    <text class="label">修仙</text>
+    <input class="input" type="number" placeholder="等级(可填0)" value="{{cultivate}}" bindinput="onCultivateInput" />
+  </view>
+  <view class="form-row">
+    <text class="label">英雄之路</text>
+    <input class="input" type="number" placeholder="进度(可填0)" value="{{heroPath}}" bindinput="onHeroPathInput" />
+  </view>
+  <view class="form-row">
+    <text class="label">价格</text>
+    <input class="input" type="digit" placeholder="¥ 价格" value="{{price}}" bindinput="onPriceInput" />
+  </view>
+  <view class="form-row">
+    <text class="label">战区</text>
+    <picker mode="selector" range="{{zones}}" value="{{zoneIndex}}" bindchange="onZoneChange">
+      <view class="input">{{zones[zoneIndex]}}</view>
+    </picker>
+  </view>
+  <view class="form-row">
+    <button size="mini" bindtap="chooseImages">选择图片</button>
+    <text class="tip">可多选，最多9张</text>
+  </view>
+  <view class="grid">
+    <block wx:for="{{images}}" wx:key="*this">
+      <image class="img" src="{{item}}" mode="aspectFill" data-url="{{item}}" bindtap="previewImage" />
+    </block>
+  </view>
+  <button type="primary" bindtap="onSubmit">发布</button>
+
+  <view class="divider"></view>
+</view>

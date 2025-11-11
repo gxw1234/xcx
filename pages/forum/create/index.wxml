@@ -1,0 +1,25 @@
+<block wx:if="{{allowed}}">
+<view class="page">
+  <view class="field">
+    <input class="input" placeholder="请输入标题" value="{{title}}" bindinput="onTitleInput" />
+  </view>
+  <view class="field">
+    <textarea class="textarea" placeholder="请输入正文" value="{{content}}" bindinput="onContentInput" maxlength="2000" />
+  </view>
+  <view class="field">
+    <input class="input" placeholder="请输入游戏ID（可选）" value="{{gameId}}" bindinput="onGameIdInput" />
+  </view>
+  <view class="field">
+    <button size="mini" bindtap="chooseImages">选择图片</button>
+    <text class="tip">最多6张</text>
+    <view class="grid">
+      <block wx:for="{{images}}" wx:key="*this">
+        <image class="img" src="{{item}}" mode="aspectFill" data-url="{{item}}" bindtap="previewImage" />
+      </block>
+    </view>
+  </view>
+  <form report-submit bindsubmit="onSubmit">
+    <button class="submit" type="primary" formType="submit">发布</button>
+  </form>
+</view>
+</block>

@@ -1,0 +1,25 @@
+.page{padding:16rpx}
+.title{font-size:36rpx;font-weight:700;color:#111;margin-bottom:6rpx}
+.meta{font-size:24rpx;color:#999;margin-bottom:12rpx}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12rpx;margin:8rpx 0 12rpx}
+.img{width:100%;height:220rpx;object-fit:cover;border-radius:12rpx}
+.content{font-size:30rpx;line-height:1.7;color:#333;white-space:pre-wrap}
+
+/* 评论区样式 */
+.comment-section{margin-top:32rpx;padding-top:24rpx;border-top:1px solid #eee}
+.comment-title{font-size:32rpx;font-weight:600;color:#111;margin-bottom:16rpx}
+
+/* 评论输入区 */
+.comment-input-area{background:#f8f9fa;border-radius:12rpx;padding:16rpx;margin-bottom:24rpx}
+.comment-input{width:100%;min-height:120rpx;background:#fff;border:1px solid #e1e5e9;border-radius:8rpx;padding:12rpx;font-size:28rpx;line-height:1.5;box-sizing:border-box}
+.comment-submit{margin-top:12rpx;float:right}
+
+/* 评论列表 */
+.comment-list{}
+.no-comments,.loading-comments{text-align:center;color:#999;padding:40rpx 0;font-size:28rpx}
+.comment-item{background:#fff;border:1px solid #f0f0f0;border-radius:12rpx;padding:16rpx;margin-bottom:12rpx}
+.comment-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8rpx}
+.comment-author{font-size:26rpx;font-weight:600;color:#333}
+.comment-time{font-size:24rpx;color:#999}
+.comment-content{font-size:28rpx;line-height:1.6;color:#333;white-space:pre-wrap}
+.comment-actions{margin-top:12rpx;text-align:right}

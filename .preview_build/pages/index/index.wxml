@@ -1,0 +1,321 @@
+<view class="container">
+  <view class="grid">
+    <view class="grid-item {{currentTab==='notice' ? 'active' : ''}}" data-tab="notice" bindtap="switchTab">
+      <view class="grid-icon">📢</view>
+      <view class="grid-label">公告</view>
+    </view>
+    <view class="grid-item {{currentTab==='gallery' ? 'active' : ''}}" data-tab="gallery" bindtap="switchTab">
+      <view class="grid-icon">🖼</view>
+      <view class="grid-label">游戏展示</view>
+    </view>
+    <view class="grid-item {{currentTab==='guide' ? 'active' : ''}}" data-tab="guide" bindtap="switchTab">
+      <view class="grid-icon">🎮</view>
+      <view class="grid-label">玩法攻略</view>
+    </view>
+
+    <view class="grid-item {{currentTab==='download' ? 'active' : ''}}" data-tab="download" bindtap="switchTab">
+      <view class="grid-icon">⬇️</view>
+      <view class="grid-label">下载</view>
+    </view>
+    <view class="grid-item {{currentTab==='contact' ? 'active' : ''}}" data-tab="contact" bindtap="switchTab">
+      <view class="grid-icon">📬</view>
+      <view class="grid-label">联系反馈</view>
+    </view>
+    <view class="grid-item {{currentTab==='server' ? 'active' : ''}}" data-tab="server" bindtap="switchTab">
+      <view class="grid-icon">🛡</view>
+      <view class="grid-label">账号交易</view>
+    </view>
+    <view class="grid-item {{currentTab==='auction' ? 'active' : ''}}" data-tab="auction" bindtap="switchTab">
+      <view class="grid-icon">💎</view>
+      <view class="grid-label">装备拍卖</view>
+    </view>
+    <view class="grid-item {{config.forumEnabled ? '' : ''}}" bindtap="onTapForumEntry">
+      <view class="grid-icon">🗣️</view>
+      <view class="grid-label">{{config.forumEnabled ? '论坛' : '预留'}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{currentTab==='notice'}}" class="section notice">
+    <view class="notice-hero">
+      <view class="notice-badge">新区 · 开区在即</view>
+      <view class="notice-title">永久1级 · 跨区新服</view>
+      <view class="notice-sub">小程序搜：1级英雄沉默</view>
+    </view>
+    <view class="notice-list">
+      <view class="notice-item">【永久1级】 等级永久锁定1级，强弱全靠装备与养成</view>
+      <view class="notice-item">【双区节奏】 本命区安心发育｜公共区随时开战</view>
+      <view class="notice-item">【便捷体验】 自动捡物｜自动回收｜群雷｜小红剑</view>
+      <view class="notice-item">【长期运营】 每周一区｜元宝保值｜白嫖可顶｜人人可毕业</view>
+      <view class="notice-item">跨区同屏，越玩越热闹；开区就上头！</view>
+    </view>
+  </view>
+
+  <view wx:if="{{currentTab==='guide'}}" class="section">
+    <view class="title">玩法攻略</view>
+    <view class="para">本服务为长久复古服，爆率可能偏低，喜欢玩快餐服的，直接放弃就可以了！</view>
+    <view class="para">新手上线先佩戴英雄玉佩，然后领取微信礼包，不充值的玩家一定要从骷髅洞打起！</view>
+    <view class="para">英雄之路是进入下个世界最重要的条件，一定要升英雄之路，前期建议堆切割、吸血。</view>
+    <view class="para">前期可以忽略技能等级，只要适合自己的铭文或者 BUFF 即可；搞不明白就先用切割吸血打英雄之路。</view>
+    <view class="para">熟悉以后再研究铭文或 BUFF 也可以。千万不要贪快，跨地图会造成游戏非常难入手的感觉！</view>
+    <view class="para">实力可以了，就可以去材料地图！</view>
+    <view class="para">充值的玩家可以直接购买统治者进入材料地图，打英雄之路和转生的材料，也可以去高级寻宝地图打装备！</view>
+
+    <view class="divider"></view>
+    <view class="title">BUFF 介绍</view>
+
+    <view class="strategy">
+      <view class="cat">
+        <view class="cat-title">====== 衣服 BUFF ======</view>
+        <view class="item">绝处逢生：血量低于10%时，被攻击有几率瞬间恢复血蓝（BUFF百分比值）%</view>
+        <view class="item">精神鼓舞：被攻击几率增加准确、敏捷、增伤（BUFF百分比值÷10）%，持续5秒</view>
+        <view class="item">治愈之光：被攻击几率恢复 HP、MP（BUFF百分比值÷2）点，持续5秒</view>
+        <view class="item">金刚不坏：被攻击几率恢复气血（BUFF百分比值×10）点</view>
+        <view class="item">圣光护盾：被攻击几率触发抵御（BUFF百分比值）点伤害，持续5秒</view>
+        <view class="item">暗度陈仓：被攻击几率让对手减少气血，自己增加气血，数值为（BUFF百分比值）</view>
+        <view class="item">荆棘反甲：被攻击几率击退身边所有敌人，并反弹伤害，数值与装备 BUFF 百分比值有关</view>
+        <view class="item">绝对防御：被攻击几率触发防御魔御大幅增加，持续10秒，数值与装备 BUFF 百分比值有关</view>
+        <view class="item">魔力涌动：被攻击几率触发每秒恢复 HP、MP，持续5秒，数值与装备 BUFF 百分比值有关</view>
+        <view class="item">神圣庇护：每15秒自动恢复（BUFF%×HP/1000、BUFF%×MP/1000）血蓝</view>
+      </view>
+
+      <view class="cat">
+        <view class="cat-title">====== 武器 BUFF ======</view>
+        <view class="item">冰冻禁锢：攻击几率触发，目标只能走，持续（按 BUFF% 计算）秒</view>
+        <view class="item">致命毒素：攻击几率触发，目标每秒掉（BUFF% 数值）点血，持续5秒</view>
+        <view class="item">善恶有报：攻击几率触发，善报增加伤害值血量，恶报损失伤害值双倍血量</view>
+        <view class="item">弑神一击：攻击时目标血量低于计算后阈值几率秒杀，阈值按 BUFF% 计算</view>
+        <view class="item">诸神黄昏：攻击几率触发，阵法周围4格目标每秒掉100血，持续1分钟</view>
+        <view class="item">天崩地裂：攻击几率触发，造成目标（计算值）%伤害并眩晕6秒，伤害与 BUFF% 有关</view>
+        <view class="item">末日审判：攻击几率触发，造成目标当前 HP（BUFF% 的 5%）伤害</view>
+        <view class="item">暴怒连击：攻击几率触发，造成目标两次伤害，数值与 BUFF% 相关</view>
+        <view class="item">狂暴战吼：攻击几率触发，周围敌人被惊吓瘫痪，持续3秒</view>
+        <view class="item">雷霆万钧：攻击几率触发，对范围敌人造成按 BUFF% 计算的真实伤害</view>
+      </view>
+
+      <view class="cat">
+        <view class="cat-title">====== 首饰 BUFF ======</view>
+        <view class="item">暴击：攻击几率+20%暴击，持续（BUFF%）秒</view>
+        <view class="item">破防：攻击几率忽视目标防御30%，持续（BUFF%）秒</view>
+        <view class="item">灼烧：攻击几率灼烧目标，造成目标（BUFF%）血量损失</view>
+        <view class="item">中毒：攻击几率使目标中红/绿毒，持续（BUFF%）</view>
+        <view class="item">击退：被攻击几率弹开攻击者，并造成（按 BUFF% 计算）伤害</view>
+        <view class="item">吸血：攻击几率将造成伤害转为自回血，（BUFF%）越高几率越高</view>
+        <view class="item">减伤：被攻击几率减少伤害，减少值为（BUFF% ÷ 3）%</view>
+        <view class="item">增伤：攻击几率增加伤害，增加值为（BUFF% ÷ 3）%</view>
+        <view class="item">穿甲：攻击几率忽视目标防御，持续3秒，忽视率（BUFF%）</view>
+        <view class="item">爆裂：死亡几率对周围敌人造成爆炸伤害，数值（BUFF% × 3）</view>
+        <view class="item">燃烧：攻击几率燃烧目标，值（BUFF% ÷ 3），持续5秒</view>
+        <view class="item">威慑：攻击几率使目标瘫痪，持续（BUFF% ÷ 25）秒</view>
+        <view class="item">虚弱：被攻击时血量低于20%有几率恢复，数值（BUFF%）</view>
+        <view class="item">恐惧：攻击几率使人物宝宝叛变，几率与（BUFF%）有关</view>
+        <view class="item">嘲讽：受到威慑有几率忽视，几率与（BUFF%）有关</view>
+        <view class="item">雷暴：攻击几率触发雷暴，给目标造成（BUFF%）血量损失</view>
+        <view class="item">嗜血：攻击几率触发嗜血追击，二次伤害=（本次伤害 + BUFF%）÷ 2</view>
+        <view class="item">毁灭：攻击几率使对手背包内回城/随机物品损坏，时间（BUFF%）</view>
+        <view class="item">天罚：受到攻击有几率使攻击者掉血（BUFF%）</view>
+        <view class="item">制裁：攻击几率强制目标和平模式，持续（BUFF% ÷ 20）</view>
+        <view class="item">幸运：攻击几率增加幸运9点，持续（BUFF%）秒</view>
+        <view class="item">神佑：被攻击几率增加血量上限，增加（BUFF%）%</view>
+        <view class="item">招架：被攻击几率增加准确/敏捷各20点，持续（BUFF% ÷ 10），持续10秒</view>
+        <view class="item">吸收：被攻击几率把伤害吸收为血量，几率与（BUFF%）有关</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{currentTab==='download'}}" class="section">
+    <view class="title">下载</view>
+
+    <!-- 一：复制链接下载 -->
+    <view class="card">
+      <view class="card-title">一：复制链接下载</view>
+      <view class="card-row">电脑端（复制到浏览器打开）</view>
+      <view class="copyrow">
+        <text class="wechat">https://2ksy.lanzoul.com/s/yxcm</text>
+        <button size="mini" type="primary" bindtap="copyText" data-text="https://2ksy.lanzoul.com/s/yxcm">复制</button>
+      </view>
+      <view class="card-row">安卓 + 苹果下载</view>
+      <view class="copyrow">
+        <text class="wechat">https://www.ff567.cn/YXCM</text>
+        <button size="mini" type="primary" bindtap="copyText" data-text="https://www.ff567.cn/YXCM">复制</button>
+      </view>
+    </view>
+    <view class="divider"></view>
+
+    <!-- 二：二维码下载 -->
+    <view class="card">
+      <view class="card-title">二：二维码下载</view>
+      <image src="/images/c.png" data-src="/images/c.png" bindload="onImageLoad" binderror="onImageError" mode="widthFix" style="width:100%;border-radius:12rpx;" />
+      <view style="margin-top:10rpx;display:flex;gap:12rpx;">
+        <button size="mini" bindtap="previewSingleImage" data-url="/images/c.png">预览二维码</button>
+        <button size="mini" type="primary" bindtap="saveImage" data-url="/images/c.png">保存到相册</button>
+      </view>
+    </view>
+    <view class="divider"></view>
+
+    <!-- 三：加群二维码下载 -->
+    <view class="card">
+      <view class="card-title">三：加群二维码下载</view>
+      <image src="/images/c1.jpg" data-src="/images/c1.jpg" bindload="onImageLoad" binderror="onImageError" mode="widthFix" style="width:100%;border-radius:12rpx;" />
+      <view style="margin-top:10rpx;display:flex;gap:12rpx;">
+        <button size="mini" bindtap="previewSingleImage" data-url="/images/c1.jpg">预览二维码</button>
+        <button size="mini" type="primary" bindtap="saveImage" data-url="/images/c1.jpg">保存到相册</button>
+      </view>
+    </view>
+    <view class="divider"></view>
+
+    <!-- 四：加客服下载 -->
+    <view class="card">
+      <view class="card-title">四：加客服下载</view>
+      <view class="card-row">客服微信：nbcq2025</view>
+      <view class="copyrow">
+        <text class="wechat">nbcq2025</text>
+        <button size="mini" type="primary" bindtap="copyText" data-text="nbcq2025">复制微信</button>
+      </view>
+    </view>
+  <view class="divider"></view>
+
+  <!-- 五：今日次数 -->
+  <view class="card">
+    <view class="card-title">五：今日次数</view>
+    <view class="card-row">今日浏览次数：{{todayOpenCount * 10}} 次</view>
+  </view>
+  </view>
+
+
+  <view wx:if="{{currentTab==='server'}}" class="section auction">
+    <view class="title">账号交易</view>
+    <view class="para" style="margin:-6rpx 0 4rpx;color:#94a3b8;">（找客服担保  可跨区交易）</view>
+
+    <view style="display:flex;justify-content:space-between;align-items:center;margin:8rpx 0 6rpx;">
+      <text style="font-size:24rpx;color:#94a3b8;">共 {{accountTx.length}} 条</text>
+      <view style="display:flex;gap:10rpx;">
+        <button size="mini" bindtap="loadAccountTransactions" loading="{{loadingAccountTx}}">刷新</button>
+        <button wx:if="{{config.forumEnabled}}" size="mini" type="primary" bindtap="goAccountUpload">上传账号</button>
+      </view>
+    </view>
+
+    <block wx:if="{{accountTx.length>0}}">
+      <block wx:for="{{accountTx}}" wx:key="id">
+        <view class="auction-card">
+          <view class="auction-info">
+            <view class="auction-name">{{item.gameName}}</view>
+            <view class="auction-countdown" wx:if="{{item.countdown}}">距结束：{{item.countdown}}</view>
+            <view class="auction-sub" wx:if="{{item.zone}}">战区：{{item.zone}}</view>
+            <view class="auction-meta">
+              <view class="auction-price">价格：<text class="num">¥{{item.price}}</text> 元</view>
+            </view>
+            <view class="auction-sub">沉默币 {{item.coins || 0}} · 元宝 {{item.ingots || 0}} · 转身 {{item.rebirth || 0}} · 修仙 {{item.cultivate || 0}} · 英雄之路 {{item.heroPath || 0}}</view>
+            <view class="acct-grid">
+              <block wx:for="{{item.gallery}}" wx:key="*this">
+                <image class="acct-img" src="{{item}}" mode="aspectFill" data-url="{{item}}" bindtap="previewImage" />
+              </block>
+            </view>
+            <view class="auction-actions">
+              <view class="auction-status {{item.status === 'sold' ? 'sold' : 'active'}}">
+                {{item.status === 'sold' ? '已售出' : '交易中'}}
+              </view>
+              <button size="mini" bindtap="previewImage" data-url="{{item.cover}}">预览</button>
+              <block wx:if="{{isAdmin}}">
+                <button wx:if="{{item.status !== 'sold'}}" size="mini" type="default" bindtap="markAccountAsSold" data-id="{{item.id}}">设为已售出</button>
+                <button size="mini" type="warn" bindtap="deleteAccountTx" data-id="{{item.id}}">删除</button>
+              </block>
+            </view>
+          </view>
+        </view>
+      </block>
+    </block>
+    <block wx:else>
+      <view class="para">暂无账号交易，点右上角“上传账号”发布一条吧。</view>
+    </block>
+  </view>
+
+  <view wx:if="{{currentTab==='auction'}}" class="section auction">
+    <view class="title">装备拍卖</view>
+    <view class="para" style="margin:-6rpx 0 4rpx;color:#94a3b8;">（找客服担保  可跨区交易）</view>
+
+    <view style="display:flex;justify-content:space-between;align-items:center;margin:8rpx 0 6rpx;">
+      <text style="font-size:24rpx;color:#94a3b8;">共 {{auctions.length}} 条</text>
+      <view style="display:flex;gap:10rpx;">
+        <button size="mini" bindtap="loadAuctions" loading="{{loadingAuctions}}">刷新</button>
+        <button wx:if="{{config.forumEnabled}}" size="mini" type="primary" bindtap="goAuctionUpload">上传拍卖</button>
+      </view>
+    </view>
+
+    <block wx:if="{{auctions.length>0}}">
+      <block wx:for="{{auctions}}" wx:key="id">
+        <view class="auction-card">
+          <view class="auction-media">
+            <image class="auction-img" src="{{item.image}}" mode="aspectFill" />
+          </view>
+          <view class="auction-info">
+            <view class="auction-name">{{item.name}}</view>
+            <view class="auction-countdown" wx:if="{{item.countdown}}">距结束：{{item.countdown}}</view>
+            <view class="auction-sub" wx:if="{{item.roleName || item.zone}}">角色：{{item.roleName || '未知'}} · 战区：{{item.zone || '未选'}} </view>
+            <view class="auction-meta">
+              <view class="auction-price">价格：<text class="num">¥{{item.price}}</text> 元</view>
+            </view>
+            <view class="auction-actions">
+              <view class="auction-status {{item.status === 'sold' ? 'sold' : 'active'}}">
+                {{item.status === 'sold' ? '已拍卖' : '拍卖中'}}
+              </view>
+              <button size="mini" bindtap="previewImage" data-url="{{item.image}}">预览</button>
+              <block wx:if="{{isAdmin}}">
+                <button wx:if="{{item.status !== 'sold'}}" size="mini" type="default" bindtap="markAsSold" data-id="{{item.id}}">设为已拍卖</button>
+                <button size="mini" type="warn" bindtap="deleteAuction" data-id="{{item.id}}">删除</button>
+              </block>
+            </view>
+          </view>
+        </view>
+      </block>
+    </block>
+    <block wx:else>
+      <view class="para">暂无拍卖，点右上角“上传拍卖”发布一条吧。</view>
+    </block>
+  </view>
+
+  <view wx:if="{{currentTab==='contact'}}" class="section">
+    <view class="title">联系反馈</view>
+    <view class="para">如需人工，请添加客服微信：</view>
+    <view class="copyrow">
+      <text class="wechat">{{serviceWeChat}}</text>
+      <button size="mini" type="primary" bindtap="copyWeChat">复制微信</button>
+    </view>
+    <form bindsubmit="onSubmitFeedback">
+      <textarea class="textarea" name="content" placeholder="请填写反馈（最多200字）" maxlength="200"></textarea>
+      <button style="margin-top:10rpx;" type="primary" formType="submit">提交反馈</button>
+    </form>
+
+    <view class="divider"></view>
+    <view class="title" style="font-size:28rpx;">管理员登录</view>
+    <view class="copyrow">
+      <input class="input" placeholder="输入口令" password value="{{adminInput}}" bindinput="onAdminInput" />
+      <button size="mini" type="warn" bindtap="loginAdmin">登录</button>
+    </view>
+    <view class="para" wx:if="{{isAdmin}}" style="color:#16a34a;">已登录管理员，可删除帖子</view>
+  </view>
+
+  <view wx:if="{{currentTab==='gallery'}}" class="section">
+    <view class="title">游戏展示</view>
+    <block wx:if="{{galleryVideo && config.forumEnabled}}">
+      <view class="video-card">
+        <view class="video-card-header">
+          <text class="video-badge">视频</text>
+          <text class="video-tip">下方为图片</text>
+        </view>
+        <video src="{{galleryVideo}}" controls enable-play-gesture style="width:100%;height:420rpx;border-radius:12rpx;overflow:hidden;" />
+      </view>
+    </block>
+
+    <view class="subtitle" style="margin:14rpx 0 6rpx;">图片</view>
+
+    <view class="gallery-grid">
+      <block wx:for="{{galleryImages}}" wx:key="*this">
+        <view class="gallery-item" bindtap="previewImage" data-url="{{item}}">
+          <image class="gallery-img" src="{{item}}" mode="aspectFill" />
+        </view>
+      </block>
+    </view>
+
+  </view>
+
+</view>

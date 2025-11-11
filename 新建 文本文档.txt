@@ -1,0 +1,4 @@
+npm run preview
+npm run upload
+
+pinned: true 置顶

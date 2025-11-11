@@ -1,0 +1,17 @@
+{
+  "cloud": true,
+  "pages": [
+    "pages/index/index",
+    "pages/forum/list/index",
+    "pages/forum/create/index",
+    "pages/forum/detail/index",
+    "pages/auction/upload/index",
+    "pages/Account/Transaction/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "1级沉默",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundTextStyle": "light"
+  }
+}

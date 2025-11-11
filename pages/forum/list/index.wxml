@@ -1,0 +1,33 @@
+<block wx:if="{{allowed}}">
+<view class="page">
+  <view class="toolbar">
+    <button size="mini" type="primary" bindtap="goCreate">发帖</button>
+    <button size="mini" bindtap="refresh">刷新</button>
+  </view>
+  <block wx:if="{{list.length===0 && !loading}}">
+    <view class="empty">暂无帖子</view>
+  </block>
+  <block wx:else>
+    <block wx:if="{{pinned.length}}">
+      <view class="pinned-title">置顶</view>
+      <block wx:for="{{pinned}}" wx:key="_id">
+        <navigator class="post pinned" url="/pages/forum/detail/index?id={{item._id}}" hover-class="none">
+          <view class="title">{{item.title}}</view>
+          <view class="meta">{{item.createdAtText}} · 浏览 {{item.views || 0}} · 赞 {{item.likes || 0}} · 评论 {{item.commentCount || 0}}<block wx:if="{{item.gameId}}"> · 游戏ID：{{item.gameId}}</block></view>
+          <view class="content">{{item.content}}</view>
+        </navigator>
+      </block>
+      <view class="divider"></view>
+    </block>
+
+    <block wx:for="{{list}}" wx:key="_id">
+      <navigator class="post" url="/pages/forum/detail/index?id={{item._id}}" hover-class="none">
+        <view class="title">{{item.title}}</view>
+        <view class="meta">{{item.createdAtText}} · 浏览 {{item.views || 0}} · 赞 {{item.likes || 0}} · 评论 {{item.commentCount || 0}}</view>
+        <view class="content">{{item.content}}</view>
+      </navigator>
+    </block>
+    <view class="more">{{finished ? '没有更多了' : (loading ? '加载中…' : '')}}</view>
+  </block>
+</view>
+</block>

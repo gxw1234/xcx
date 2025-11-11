@@ -1,0 +1,77 @@
+<block wx:if="{{allowed}}">
+<view class="page">
+  <view class="title">{{post.title}}</view>
+  <view class="meta">{{post.createdAtText}} · 浏览 {{post.views || 0}} · 赞 {{post.likes || 0}}</view>
+  <view style="margin:8rpx 0;display:flex;gap:10rpx;">
+    <button size="mini" type="{{liked ? 'primary' : 'default'}}" bindtap="toggleLike">{{ liked ? '已赞' : '点赞' }}</button>
+    <block wx:if="{{isAdmin && !editing}}">
+      <button size="mini" bindtap="startEdit">编辑</button>
+    </block>
+  </view>
+
+  <!-- 编辑模式 -->
+  <block wx:if="{{isAdmin && editing}}">
+    <view style="display:flex;flex-direction:column;gap:10rpx;">
+      <input placeholder="编辑标题" class="input" value="{{editTitle}}" bindinput="onEditTitleInput" />
+      <textarea placeholder="编辑正文" class="textarea" value="{{editContent}}" bindinput="onEditContentInput"></textarea>
+      <view style="display:flex;gap:10rpx;">
+        <button size="mini" type="primary" bindtap="saveEdit">保存</button>
+        <button size="mini" bindtap="cancelEdit">取消</button>
+      </view>
+    </view>
+  </block>
+
+  <!-- 普通显示模式 -->
+  <block wx:if="{{!editing}}">
+    <block wx:if="{{post.images && post.images.length}}">
+      <view class="grid">
+        <block wx:for="{{post.images}}" wx:key="*this">
+          <image class="img" src="{{item}}" mode="aspectFill" data-url="{{item}}" bindtap="previewImage" />
+        </block>
+      </view>
+    </block>
+    <view class="content">{{post.content}}</view>
+  </block>
+
+  <block wx:if="{{isAdmin}}">
+    <view style="margin-top:12rpx;">
+      <button type="warn" size="mini" bindtap="deletePost">删除帖子</button>
+    </view>
+  </block>
+
+  <!-- 评论区 -->
+  <view class="comment-section">
+    <view class="comment-title">评论 ({{comments.length || 0}})</view>
+    
+    <!-- 评论输入框 -->
+    <view class="comment-input-area">
+      <textarea class="comment-input" placeholder="写下你的评论..." value="{{commentText}}" bindinput="onCommentInput" maxlength="500"></textarea>
+      <button class="comment-submit" type="primary" size="mini" bindtap="submitComment" disabled="{{!commentText || submittingComment}}">{{submittingComment ? '发布中...' : '发布评论'}}</button>
+    </view>
+
+    <!-- 评论列表 -->
+    <view class="comment-list">
+      <block wx:if="{{comments.length === 0 && !loadingComments}}">
+        <view class="no-comments">暂无评论，快来抢沙发吧~</view>
+      </block>
+      <block wx:if="{{loadingComments}}">
+        <view class="loading-comments">加载评论中...</view>
+      </block>
+      <block wx:for="{{comments}}" wx:key="_id">
+        <view class="comment-item">
+          <view class="comment-header">
+            <view class="comment-author">{{item.authorName || '匿名用户'}}</view>
+            <view class="comment-time">{{item.createdAtText}}</view>
+          </view>
+          <view class="comment-content">{{item.content}}</view>
+          <block wx:if="{{isAdmin}}">
+            <view class="comment-actions">
+              <button size="mini" type="warn" bindtap="deleteComment" data-id="{{item._id}}">删除</button>
+            </view>
+          </block>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>
+</block>
